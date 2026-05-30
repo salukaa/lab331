@@ -271,40 +271,41 @@ def main():
 
     filenames = ["input01.txt", "input02.txt", "input03.txt"]
 
-    for filename in filenames:
-        figures = []
-        try:
-            with open(filename, "r") as file:
-                for line in file:
-                    parts = line.strip().split()
-                    if not parts:
-                        continue
-                    name = parts[0]
-                    args = parts[1:]
-                    if name in classes_map:
-                        try:
-                            obj = classes_map[name](*args)
-                            figures.append(obj)
-                        except:
+    with open("output.txt", "w", encoding="utf-8") as out_file:
+        for filename in filenames:
+            figures = []
+            try:
+                with open(filename, "r") as file:
+                    for line in file:
+                        parts = line.strip().split()
+                        if not parts:
                             continue
-        except FileNotFoundError:
-            continue
+                        name = parts[0]
+                        args = parts[1:]
+                        if name in classes_map:
+                            try:
+                                obj = classes_map[name](*args)
+                                figures.append(obj)
+                            except:
+                                continue
+            except FileNotFoundError:
+                continue
 
-        if not figures:
-            continue
+            if not figures:
+                continue
 
-        max_figure = figures[0]
-        max_vol = figures[0].volume()
+            max_figure = figures[0]
+            max_vol = figures[0].volume()
 
-        for fig in figures:
-            vol = fig.volume()
-            if vol > max_vol:
-                max_vol = vol
-                max_figure = fig
+            for fig in figures:
+                vol = fig.volume()
+                if vol > max_vol:
+                    max_vol = vol
+                    max_figure = fig
 
-        print(f"--- {filename} ---")
-        print(f"Найбiльша фiгура: {max_figure.__class__.__name__}")
-        print(f"Мiра: {max_vol}\n")
+            out_file.write(f"--- {filename} ---\n")
+            out_file.write(f"Найбiльша фiгура: {max_figure.__class__.__name__}\n")
+            out_file.write(f"Мiра: {max_vol}\n\n")
 
 if __name__ == "__main__":
     main()
